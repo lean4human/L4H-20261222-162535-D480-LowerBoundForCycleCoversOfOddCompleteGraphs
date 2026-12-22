@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Parameter zero yields one vertex and zero edges, whereas parameter one gives a triangle with three edges.",
+      "clause": "complete",
+      "conclusion": "The required covering inequality applies to each odd complete graph individually, without assuming a special decomposition.",
+      "definitions": "Top in the lattice of simple graphs is adjacency of all distinct vertices, hence the complete graph on the chosen odd order.",
+      "dependencies": "Mathlib SimpleGraph top and finite edge cardinality give the number of edges as the vertex count choose two.",
+      "hypotheses": "Every cycle is in this graph and all unordered pairs of distinct vertices are present. The graph has no loops or parallel edges.",
+      "nonvacuity": "The graph on five vertices contains ten edges and admits two explicit Hamilton cycles as a cover, showing a nontrivial domain.",
+      "quantifiers": "The parameter is any natural number and the vertex type has cardinality twice that parameter plus one for every such choice.",
+      "scope_and_credit": "The first discussion sentence of the Garden post supplies this lower bound for odd complete graphs. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, also explain the degree lower bound and odd complete graph example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For parameter zero there are no simple cycles but the empty family is permitted. At parameter one a triangle is a single valid member.",
+      "clause": "cycle",
+      "conclusion": "Every cycle has at most the total number of vertices many edges; this supplies the uniform summand bound needed for the covering argument.",
+      "definitions": "Walk.IsCycle has a duplicate-free drop-last support and its length equals the number of visited edges because it is a trail.",
+      "dependencies": "The checked separate proof used IsCycle.nodup_dropLast_support, Walk.length_support, Walk.length_edges and finite list toFinset cardinality.",
+      "hypotheses": "All walks use edges of the complete graph. Repeated vertices inside a walk are forbidden, but repeated cycles across different indices are allowed.",
+      "nonvacuity": "For five vertices the cycles with cyclic orders zero-one-two-three-four and zero-two-four-one-three use every edge between them.",
+      "quantifiers": "Each member of every natural-size indexed family is required to be the edge set of a genuine closed simple walk.",
+      "scope_and_credit": "The first discussion sentence of the Garden post supplies this lower bound for odd complete graphs. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, also explain the degree lower bound and odd complete graph example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one vertex the empty union covers all zero edges. With three vertices the empty union fails to cover the graph.",
+      "clause": "cover",
+      "conclusion": "The number of distinct covered edges is at most the sum of all cycle edge counts even when overlapping edges are counted more than once.",
+      "definitions": "The indexed union of the cycle edge sets expresses a cover and does not require pairwise disjointness between the index sets.",
+      "dependencies": "The independent Lean argument converts the sets to finite sets and applies Finset.card_biUnion_le, so overlaps are handled without assuming disjointness.",
+      "hypotheses": "The premise allows overlapping or repeated cycles. This is faithful to the wording covered in the first discussion sentence.",
+      "nonvacuity": "The two distinct five-cycles with complementary edges cover all ten edges of the complete graph on five vertices.",
+      "quantifiers": "Union equality is required for the whole indexed family, so every edge of the complete graph has at least one covering index.",
+      "scope_and_credit": "The first discussion sentence of the Garden post supplies this lower bound for odd complete graphs. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, also explain the degree lower bound and odd complete graph example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For parameter zero the inequality is automatic. For parameter one the three graph edges force at least one triangle; for parameter two ten edges force two cycles.",
+      "clause": "size",
+      "conclusion": "The number of cycles must be at least the parameter; any overlaps only reduce the distinct edges covered, so the lower bound remains true.",
+      "definitions": "The odd complete graph has the parameter times its order many edges, and every cycle uses at most its order many edges.",
+      "dependencies": "The checked Lean proof uses Mathlib card_edgeFinset_top_eq_card_choose_two and elementary natural multiplication cancellation. It uses only the three standard axioms.",
+      "hypotheses": "The order is always positive. Dividing the covering edge-count inequality by this positive order is therefore valid even at parameter zero.",
+      "nonvacuity": "The exact independently checked Lean proof cover_check establishes the inequality for arbitrary finite index count, including the empty family.",
+      "quantifiers": "The conclusion relates the input index count and odd-order parameter for all natural counts and all covering cycle families.",
+      "scope_and_credit": "The first discussion sentence of the Garden post supplies this lower bound for odd complete graphs. Fuchs, Gellert and Heinrich, arXiv:1705.07066v2, page one, also explain the degree lower bound and odd complete graph example.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e2de846b4cb371097cc832e4255e26424f845fc3602e40959ede126e5a460dac",
+  "repository": "lean4human/L4H-20261222-162535-D480-LowerBoundForCycleCoversOfOddCompleteGraphs",
+  "reviewer_operation": "site-review-InBT-md9G0wLq_iKszRTTKNiwOLaVtOHESZt5Ti7lnw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All four clauses capture the odd number of vertices, genuine cycles, exhaustive union coverage allowing overlaps, and lower bound on the family size. The independent proof bounds the cardinality of the union by the sum of cycle-edge cardinalities and uses the positive order to cancel, including the zero-parameter boundary.",
+  "source_digest": "e3420b78d0adfaa79f1d82257b62f3628219e65d663134f87c18b2c41fd85a54",
+  "target_id": "proposition"
+}

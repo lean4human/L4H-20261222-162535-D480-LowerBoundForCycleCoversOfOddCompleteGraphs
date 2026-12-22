@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a complete graph on $ 2k+1 $ vertices",
+      "id": "complete",
+      "lean_fragment": "(⊤ : SimpleGraph (Fin (2 * k + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cycles",
+      "id": "cycle",
+      "lean_fragment": "w.IsCycle ∧ w.edgeSet = E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "covered",
+      "id": "cover",
+      "lean_fragment": "(⋃ i, E i) = (⊤ : SimpleGraph (Fin (2 * k + 1))).edgeSet",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cannot be covered by less than $ k $ cycles",
+      "id": "size",
+      "lean_fragment": "k ≤ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0961fec999e5afa8f5ec20b65cf7a74ea54cc59a",
+  "reading": {
+    "en": {
+      "contribution": "This example limits how far one can reduce the proposed upper bound, even when the cycles may share edges.",
+      "credit": "The discussion in the Garden post by fhavet gives this sharpness example without a separate historical attribution. Fuchs, Gellert and Heinrich discuss the degree bound for decompositions. Here the covering statement allows overlaps.",
+      "motivation": "Does allowing repeated edges let fewer cycles cover an odd complete graph?",
+      "statement": "For every integer $k\\ge 0$, any family of simple cycles covering all edges of the complete graph $K_{2k+1}$ has at least $k$ members.",
+      "title": "A lower bound for covering odd complete graphs by cycles"
+    },
+    "zh": {
+      "contribution": "这个例子说明，即使允许多个圈共用边，猜想中的上界也不能再普遍降低。",
+      "credit": "fhavet 发布的原帖用这个例子说明上界的精确性，未单列这一观察的最早出处。Fuchs、Gellert 和 Heinrich 讨论了分解的度数下界。这里按原帖的覆盖表述允许圈之间共用边。",
+      "motivation": "允许一条边被多个圈使用时，覆盖奇数阶完全图所需的圈数能否再减少？",
+      "statement": "对每个整数 $k\\ge 0$，若一族简单圈覆盖了完全图 $K_{2k+1}$ 的所有边，则这族圈至少有 $k$ 个成员。",
+      "title": "奇数阶完全图的圈覆盖数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-162535-D480-LowerBoundForCycleCoversOfOddCompleteGraphs",
+  "review_scope": {
+    "boundary_cases": "The parameter zero gives the one-vertex graph. It admits an empty cover. Repeated cycles and shared edges are allowed.",
+    "correspondence": {
+      "conclusion": "The number of indices m is at least k.",
+      "correspondence": "Equality of the indexed union with the entire edge set expresses coverage. Different indices may use the same edge. The size is the cardinality of the indexing type, including repeated cycles.",
+      "definitions": "The top simple graph on Fin (2 * k + 1) is the complete graph of the required order. CycleEdges records the edges of one simple cycle.",
+      "hypotheses": "A cover is a finite indexed family. Each edge belongs to at least one cycle. Cycles may overlap, and repetitions count toward the size of the family.",
+      "reviewer": "site-review-InBT-md9G0wLq_iKszRTTKNiwOLaVtOHESZt5Ti7lnw",
+      "scope": "Only odd complete graphs occur. There is no edge-disjointness assumption and no assertion about attaining the bound.",
+      "source_statement": "For every integer $k\\ge 0$, any family of simple cycles covering all edges of the complete graph $K_{2k+1}$ has at least $k$ members."
+    },
+    "dependencies": "Mathlib SimpleGraph, Walk.IsCycle, edgeSet and the local CycleEdges predicate. The complete graph is the top simple graph.",
+    "domains": "Finite indexed families of simple cycles in odd-order complete graphs.",
+    "nonvacuity": "For k equal to one, a triangle is covered by a single cycle. The empty family misses every edge.",
+    "preparer": "site-publication-0961fec999e5afa8f5ec20b65cf7a74ea54cc59a",
+    "reviewer": "site-review-InBT-md9G0wLq_iKszRTTKNiwOLaVtOHESZt5Ti7lnw",
+    "source_sha256": "e3420b78d0adfaa79f1d82257b62f3628219e65d663134f87c18b2c41fd85a54",
+    "target_digest": "d9852b61e5fc859fb82a57e9fa8301d7b65b20526794ed4f30efca58977893be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "fhavet"
+    ],
+    "locator": "Open Problem Garden 46584, Discussion, first sentence",
+    "path": "README.md",
+    "prior_credit": "The discussion in the Garden post by fhavet gives this sharpness example without a separate historical attribution. Fuchs, Gellert and Heinrich discuss the degree bound for decompositions. Here the covering statement allows overlaps.",
+    "revision": "0961fec999e5afa8f5ec20b65cf7a74ea54cc59a",
+    "sha256": "e3420b78d0adfaa79f1d82257b62f3628219e65d663134f87c18b2c41fd85a54"
+  },
+  "source_digest": "e3420b78d0adfaa79f1d82257b62f3628219e65d663134f87c18b2c41fd85a54",
+  "sources": {
+    "README.md": {
+      "sha256": "e3420b78d0adfaa79f1d82257b62f3628219e65d663134f87c18b2c41fd85a54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Paths\nimport Mathlib.Combinatorics.SimpleGraph.Finite\n\ndef CycleEdges {V : Type} (G : SimpleGraph V) (E : Set (Sym2 V)) : Prop :=\n  ∃ (v : V) (w : G.Walk v v), w.IsCycle ∧ w.edgeSet = E\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k m : ℕ) (E : Fin m → Set (Sym2 (Fin (2 * k + 1)))),\n    (∀ i, CycleEdges (⊤ : SimpleGraph (Fin (2 * k + 1))) (E i)) →\n    (⋃ i, E i) = (⊤ : SimpleGraph (Fin (2 * k + 1))).edgeSet →\n    k ≤ m\n",
+    "state": "preparing",
+    "target_digest": "d9852b61e5fc859fb82a57e9fa8301d7b65b20526794ed4f30efca58977893be"
+  },
+  "target_id": "proposition"
+}
