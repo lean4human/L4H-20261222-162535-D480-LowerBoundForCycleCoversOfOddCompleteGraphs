@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d9852b61e5fc859fb82a57e9fa8301d7b65b20526794ed4f30efca58977893be",
-      "source": {
-        "revision": "0961fec999e5afa8f5ec20b65cf7a74ea54cc59a",
-        "path": "README.md",
-        "sha256": "e3420b78d0adfaa79f1d82257b62f3628219e65d663134f87c18b2c41fd85a54",
-        "authors": [
-          "fhavet"
-        ],
-        "locator": "Open Problem Garden 46584, Discussion, first sentence",
-        "prior_credit": "The discussion in the Garden post by fhavet gives this sharpness example without a separate historical attribution. Fuchs, Gellert and Heinrich discuss the degree bound for decompositions. Here the covering statement allows overlaps."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 0$, any family of simple cycles covering all edges of the complete graph $K_{2k+1}$ has at least $k$ members.",
@@ -35,7 +23,43 @@
           "title": "奇数阶完全图的圈覆盖数下界",
           "value": "这个例子说明，即使允许多个圈共用边，猜想中的上界也不能再普遍降低。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The parameter zero gives the one-vertex graph. It admits an empty cover. Repeated cycles and shared edges are allowed.",
+        "correspondence": {
+          "conclusion": "The number of indices m is at least k.",
+          "correspondence": "Equality of the indexed union with the entire edge set expresses coverage. Different indices may use the same edge. The size is the cardinality of the indexing type, including repeated cycles.",
+          "definitions": "The top simple graph on Fin (2 * k + 1) is the complete graph of the required order. CycleEdges records the edges of one simple cycle.",
+          "hypotheses": "A cover is a finite indexed family. Each edge belongs to at least one cycle. Cycles may overlap, and repetitions count toward the size of the family.",
+          "reviewer": "site-review-InBT-md9G0wLq_iKszRTTKNiwOLaVtOHESZt5Ti7lnw",
+          "scope": "Only odd complete graphs occur. There is no edge-disjointness assumption and no assertion about attaining the bound.",
+          "source_statement": "For every integer $k\\ge 0$, any family of simple cycles covering all edges of the complete graph $K_{2k+1}$ has at least $k$ members."
+        },
+        "dependencies": "Mathlib SimpleGraph, Walk.IsCycle, edgeSet and the local CycleEdges predicate. The complete graph is the top simple graph.",
+        "domains": "Finite indexed families of simple cycles in odd-order complete graphs.",
+        "evidence": {
+          "audit_sha256": "5f85d5fe45b1463ab6f2dda0054defa1498e8a606a12d802469c8e0bc90f558a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e2de846b4cb371097cc832e4255e26424f845fc3602e40959ede126e5a460dac"
+        },
+        "nonvacuity": "For k equal to one, a triangle is covered by a single cycle. The empty family misses every edge.",
+        "preparer": "site-publication-0961fec999e5afa8f5ec20b65cf7a74ea54cc59a",
+        "reviewer": "site-review-InBT-md9G0wLq_iKszRTTKNiwOLaVtOHESZt5Ti7lnw",
+        "source_sha256": "e3420b78d0adfaa79f1d82257b62f3628219e65d663134f87c18b2c41fd85a54",
+        "target_digest": "d9852b61e5fc859fb82a57e9fa8301d7b65b20526794ed4f30efca58977893be"
+      },
+      "source": {
+        "authors": [
+          "fhavet"
+        ],
+        "locator": "Open Problem Garden 46584, Discussion, first sentence",
+        "path": "README.md",
+        "prior_credit": "The discussion in the Garden post by fhavet gives this sharpness example without a separate historical attribution. Fuchs, Gellert and Heinrich discuss the degree bound for decompositions. Here the covering statement allows overlaps.",
+        "revision": "0961fec999e5afa8f5ec20b65cf7a74ea54cc59a",
+        "sha256": "e3420b78d0adfaa79f1d82257b62f3628219e65d663134f87c18b2c41fd85a54"
+      },
+      "state": "ready",
+      "target_digest": "d9852b61e5fc859fb82a57e9fa8301d7b65b20526794ed4f30efca58977893be"
     }
   }
 }
